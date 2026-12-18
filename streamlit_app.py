@@ -12,6 +12,7 @@ import streamlit as st
 from src.data import FEATURE_MEANINGS, FEATURE_NAMES, load_wdbc
 from src.portable_rf import load_bundle
 from src.ui.implementation import render_implementation
+from src.ui.plain_answers import render_plain_answers
 from src.ui.review2 import render_review2
 
 ROOT = Path(__file__).resolve().parent
@@ -487,6 +488,7 @@ def main():
     page = st.sidebar.radio(
         "View",
         [
+            "Start here — Plain answers",
             "Review 02 — Analysis & Design",
             "Implementation & Training",
             "Live Demo — Predict & SHAP",
@@ -498,7 +500,9 @@ def main():
         "Word report: docs/reports/"
     )
 
-    if page.startswith("Review 02"):
+    if page.startswith("Start here"):
+        render_plain_answers()
+    elif page.startswith("Review 02"):
         render_review2()
     elif page.startswith("Implementation"):
         render_implementation()
