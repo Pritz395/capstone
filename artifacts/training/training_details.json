@@ -1,0 +1,176 @@
+{
+  "wdbc": {
+    "dataset": "wdbc",
+    "n_samples": 569,
+    "n_features": 30,
+    "train_size": 455,
+    "test_size": 114,
+    "best_model": "Random Forest",
+    "mlp": {
+      "layers": [
+        30,
+        64,
+        32,
+        1
+      ],
+      "activation": "relu",
+      "output_activation": "sigmoid",
+      "loss": "binary cross-entropy (log-loss)",
+      "optimizer": "adam",
+      "learning_rate": 0.001,
+      "l2_alpha": 0.0001,
+      "batch_size": 200,
+      "batches_per_epoch": 3,
+      "max_epochs": 1000,
+      "epochs_run": 186,
+      "stop_rule": "stopped when training loss improved by less than 0.0001 for 10 epochs in a row",
+      "validation_early_stopping": false,
+      "trainable_params": 4097,
+      "loss_first": 0.6862492569395151,
+      "loss_last": 0.003925071835520536
+    },
+    "models": [
+      {
+        "model": "Logistic Regression",
+        "family": "Linear",
+        "training": "lbfgs solver, converged in 20 iterations (max 2000)",
+        "epochs": "\u2014"
+      },
+      {
+        "model": "Decision Tree",
+        "family": "Tree",
+        "training": "Single tree, grown until leaves are pure (no depth limit)",
+        "epochs": "\u2014"
+      },
+      {
+        "model": "Random Forest",
+        "family": "Bagging ensemble",
+        "training": "300 trees, bootstrap samples, deepest tree = 12 levels",
+        "epochs": "\u2014"
+      },
+      {
+        "model": "SVM",
+        "family": "Kernel",
+        "training": "RBF kernel, C=1.0, Platt scaling for probabilities",
+        "epochs": "\u2014"
+      },
+      {
+        "model": "KNN",
+        "family": "Instance-based",
+        "training": "k=5 neighbours, Euclidean distance (no training step)",
+        "epochs": "\u2014"
+      },
+      {
+        "model": "XGBoost",
+        "family": "Boosting",
+        "training": "300 boosting rounds, lr 0.05, max depth 4, subsample 0.9",
+        "epochs": "300 rounds"
+      },
+      {
+        "model": "LightGBM",
+        "family": "Boosting",
+        "training": "300 boosting rounds, lr 0.05",
+        "epochs": "300 rounds"
+      },
+      {
+        "model": "CatBoost",
+        "family": "Boosting",
+        "training": "300 iterations, lr 0.05, depth 6",
+        "epochs": "300 iterations"
+      },
+      {
+        "model": "MLP (neural net)",
+        "family": "Deep learning (tabular)",
+        "training": "30 \u2192 64 \u2192 32 \u2192 1, ReLU, Adam lr 0.001, batch 200",
+        "epochs": "186 epochs (cap 1000)"
+      }
+    ]
+  },
+  "wbcd": {
+    "dataset": "wbcd",
+    "n_samples": 675,
+    "n_features": 9,
+    "train_size": 540,
+    "test_size": 135,
+    "best_model": "XGBoost",
+    "mlp": {
+      "layers": [
+        9,
+        64,
+        32,
+        1
+      ],
+      "activation": "relu",
+      "output_activation": "sigmoid",
+      "loss": "binary cross-entropy (log-loss)",
+      "optimizer": "adam",
+      "learning_rate": 0.001,
+      "l2_alpha": 0.0001,
+      "batch_size": 200,
+      "batches_per_epoch": 3,
+      "max_epochs": 1000,
+      "epochs_run": 255,
+      "stop_rule": "stopped when training loss improved by less than 0.0001 for 10 epochs in a row",
+      "validation_early_stopping": false,
+      "trainable_params": 2753,
+      "loss_first": 0.5828237876132955,
+      "loss_last": 0.005877212114615796
+    },
+    "models": [
+      {
+        "model": "Logistic Regression",
+        "family": "Linear",
+        "training": "lbfgs solver, converged in 11 iterations (max 2000)",
+        "epochs": "\u2014"
+      },
+      {
+        "model": "Decision Tree",
+        "family": "Tree",
+        "training": "Single tree, grown until leaves are pure (no depth limit)",
+        "epochs": "\u2014"
+      },
+      {
+        "model": "Random Forest",
+        "family": "Bagging ensemble",
+        "training": "300 trees, bootstrap samples, deepest tree = 13 levels",
+        "epochs": "\u2014"
+      },
+      {
+        "model": "SVM",
+        "family": "Kernel",
+        "training": "RBF kernel, C=1.0, Platt scaling for probabilities",
+        "epochs": "\u2014"
+      },
+      {
+        "model": "KNN",
+        "family": "Instance-based",
+        "training": "k=5 neighbours, Euclidean distance (no training step)",
+        "epochs": "\u2014"
+      },
+      {
+        "model": "XGBoost",
+        "family": "Boosting",
+        "training": "300 boosting rounds, lr 0.05, max depth 4, subsample 0.9",
+        "epochs": "300 rounds"
+      },
+      {
+        "model": "LightGBM",
+        "family": "Boosting",
+        "training": "300 boosting rounds, lr 0.05",
+        "epochs": "300 rounds"
+      },
+      {
+        "model": "CatBoost",
+        "family": "Boosting",
+        "training": "300 iterations, lr 0.05, depth 6",
+        "epochs": "300 iterations"
+      },
+      {
+        "model": "MLP (neural net)",
+        "family": "Deep learning (tabular)",
+        "training": "9 \u2192 64 \u2192 32 \u2192 1, ReLU, Adam lr 0.001, batch 200",
+        "epochs": "255 epochs (cap 1000)"
+      }
+    ]
+  }
+}

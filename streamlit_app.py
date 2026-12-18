@@ -11,6 +11,7 @@ import streamlit as st
 
 from src.data import FEATURE_MEANINGS, FEATURE_NAMES, load_wdbc
 from src.portable_rf import load_bundle
+from src.ui.implementation import render_implementation
 from src.ui.review2 import render_review2
 
 ROOT = Path(__file__).resolve().parent
@@ -487,6 +488,7 @@ def main():
         "View",
         [
             "Review 02 — Analysis & Design",
+            "Implementation & Training",
             "Live Demo — Predict & SHAP",
         ],
         index=0,
@@ -498,6 +500,8 @@ def main():
 
     if page.startswith("Review 02"):
         render_review2()
+    elif page.startswith("Implementation"):
+        render_implementation()
     else:
         render_live_demo()
 
