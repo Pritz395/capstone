@@ -101,11 +101,12 @@ def predict():
             explainer = shap.TreeExplainer(_model)
             sv = explainer.shap_values(Xs)
             if isinstance(sv, list):
-                local = np.asarray(sv[1]).reshape(-1)
+                local = np.asarray(sv[1])
             else:
-                local = np.asarray(sv).reshape(-1)
-                if local.size > len(_feature_cols):
-                    local = local[: len(_feature_cols)]
+                local = np.asarray(sv)
+                if local.ndim == 3:
+                    local = local[:, :, 1]
+            local = np.asarray(local).reshape(-1)[: len(_feature_cols)]
             ranked = sorted(
                 zip(_feature_cols, local, Xs.iloc[0].values),
                 key=lambda t: abs(t[1]),

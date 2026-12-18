@@ -1,9 +1,11 @@
-# Used by Streamlit Community Cloud (lean runtime)
+# Used by Streamlit Community Cloud (lean runtime).
+# Python is pinned in .python-version. Cloud's default 3.14 cannot unpickle
+# scikit-learn trees (Tree.__cinit__ TypeError), which blanks the live demo.
 numpy>=1.26
 pandas>=2.1
 scikit-learn>=1.4
 shap>=0.45
-streamlit>=1.32
+streamlit>=1.40
 joblib>=1.3
 flask>=3.0
 gunicorn>=22.0

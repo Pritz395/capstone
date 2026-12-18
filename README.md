@@ -23,7 +23,11 @@
 ## Live demo
 
 https://capstone-jjgpitxnzxxtmljc6fhs75.streamlit.app/  
-(WDBC predictor + corpus summary)
+(Sidebar: **Review 02 — Analysis & Design** · **Live Demo — Predict & SHAP**)
+
+**Review 02 Word report (Analysis & Design):**  
+`docs/reports/Capstone_Project_Report_Analysis_and_Design.docx`  
+(regenerate: `python scripts/generate_design_figures.py && python scripts/build_project_report.py`)
 
 ## Current WDBC results (held-out 20%)
 

@@ -10,6 +10,8 @@ import pandas as pd
 import streamlit as st
 
 from src.data import FEATURE_MEANINGS, FEATURE_NAMES, load_wdbc
+from src.portable_rf import load_bundle
+from src.ui.review2 import render_review2
 
 ROOT = Path(__file__).resolve().parent
 MODELS_DIR = ROOT / "models"
@@ -212,10 +214,22 @@ hr { display: none; }
 """
 
 
+def _load_model_and_scaler():
+    """Prefer the sklearn pickle. Fall back to the NumPy forest on Python 3.14."""
+    bundle = MODELS_DIR / "portable_rf.npz"
+    try:
+        model = joblib.load(MODELS_DIR / "best_model.joblib")
+        scaler = joblib.load(MODELS_DIR / "scaler.joblib")
+        return model, scaler
+    except Exception:
+        if not bundle.exists():
+            raise
+        return load_bundle(bundle)
+
+
 @st.cache_resource
 def load_runtime():
-    model = joblib.load(MODELS_DIR / "best_model.joblib")
-    scaler = joblib.load(MODELS_DIR / "scaler.joblib")
+    model, scaler = _load_model_and_scaler()
     feature_cols = joblib.load(MODELS_DIR / "feature_cols.joblib")
     name_path = MODELS_DIR / "best_model_name.txt"
     best_name = name_path.read_text().strip() if name_path.exists() else "Random Forest"
@@ -244,11 +258,13 @@ def shap_contributions(model, best_name, feature_cols, Xs, importance):
             explainer = shap.TreeExplainer(model)
             sv = explainer.shap_values(Xs)
             if isinstance(sv, list):
-                local = np.asarray(sv[1]).reshape(-1)
+                local = np.asarray(sv[1])
             else:
-                local = np.asarray(sv).reshape(-1)
-                if local.size > len(feature_cols):
-                    local = local[: len(feature_cols)]
+                local = np.asarray(sv)
+                # shap 0.52 returns (samples, features, classes); class 1 is malignant.
+                if local.ndim == 3:
+                    local = local[:, :, 1]
+            local = np.asarray(local).reshape(-1)[: len(feature_cols)]
             ranked = sorted(
                 zip(feature_cols, local),
                 key=lambda t: abs(t[1]),
@@ -266,10 +282,12 @@ def shap_contributions(model, best_name, feature_cols, Xs, importance):
         pass
 
     if importance is not None:
+        # Direction follows whether the scaled value is above or below the training mean.
+        scaled = Xs.iloc[0]
         return [
             {
                 "feature": row["feature"],
-                "shap": float(row["mean_abs_shap"]),
+                "shap": float(row["mean_abs_shap"]) * (1.0 if float(scaled[row["feature"]]) >= 0 else -1.0),
                 "meaning": FEATURE_MEANINGS.get(feature_base(row["feature"]), ""),
             }
             for _, row in importance.head(8).iterrows()
@@ -318,15 +336,7 @@ def render_prediction(label: str, proba: float, best_name: str, contribs: list) 
     st.markdown("".join(parts), unsafe_allow_html=True)
 
 
-def main():
-    st.set_page_config(
-        page_title="Capstone Demo — Breast Cancer XAI",
-        page_icon="🩺",
-        layout="wide",
-        initial_sidebar_state="collapsed",
-    )
-    st.markdown(f"<style>{CSS}</style>", unsafe_allow_html=True)
-
+def render_live_demo() -> None:
     model, scaler, feature_cols, best_name, leaderboard, importance, corpus_summary = load_runtime()
     top = leaderboard.iloc[0] if leaderboard is not None and len(leaderboard) else None
     corpus_n = None
@@ -379,23 +389,23 @@ def main():
                 "Valid samples across modalities/schemas. This is NOT a single training dataframe. "
                 "The live model above is trained on WDBC only. Feature schemas are never merged."
             )
-            st.dataframe(corpus_summary, use_container_width=True, hide_index=True)
+            st.dataframe(corpus_summary, width="stretch", hide_index=True)
 
     b1, b2, b3 = st.columns(3)
     with b1:
-        if st.button("Load benign sample", use_container_width=True):
+        if st.button("Load benign sample", width="stretch"):
             for col, val in sample_row("benign").items():
                 st.session_state[f"feat_{col}"] = float(val)
             st.session_state.auto_predict = True
             st.rerun()
     with b2:
-        if st.button("Load malignant sample", use_container_width=True):
+        if st.button("Load malignant sample", width="stretch"):
             for col, val in sample_row("malignant").items():
                 st.session_state[f"feat_{col}"] = float(val)
             st.session_state.auto_predict = True
             st.rerun()
     with b3:
-        predict_clicked = st.button("Predict", type="primary", use_container_width=True)
+        predict_clicked = st.button("Predict", type="primary", width="stretch")
 
     left, right = st.columns([1.35, 1], gap="medium")
 
@@ -446,7 +456,7 @@ def main():
             if col in show.columns:
                 show[col] = show[col].map(lambda x: f"{x:.4f}")
         show.insert(0, "", show["model"].eq(best_name).map({True: "← deployed", False: ""}))
-        st.dataframe(show, use_container_width=True, hide_index=True, height=320)
+        st.dataframe(show, width="stretch", hide_index=True, height=320)
     st.markdown("</div>", unsafe_allow_html=True)
 
     st.markdown('<div class="panel"><div class="panel-title">4. Global SHAP importance</div>', unsafe_allow_html=True)
@@ -454,13 +464,42 @@ def main():
         imp = importance.head(10).copy()
         if "mean_abs_shap" in imp.columns:
             imp["mean_abs_shap"] = imp["mean_abs_shap"].map(lambda x: f"{x:.4f}")
-        st.dataframe(imp, use_container_width=True, hide_index=True, height=280)
+        st.dataframe(imp, width="stretch", hide_index=True, height=280)
     st.markdown("</div>", unsafe_allow_html=True)
 
     st.markdown(
         '<p class="foot">Academic decision-support prototype for CSE capstone review — not a clinical diagnostic device.</p>',
         unsafe_allow_html=True,
     )
+
+
+def main():
+    st.set_page_config(
+        page_title="Capstone — Breast Cancer XAI",
+        page_icon="🩺",
+        layout="wide",
+        initial_sidebar_state="expanded",
+    )
+    st.markdown(f"<style>{CSS}</style>", unsafe_allow_html=True)
+
+    st.sidebar.markdown("### Capstone navigation")
+    page = st.sidebar.radio(
+        "View",
+        [
+            "Review 02 — Analysis & Design",
+            "Live Demo — Predict & SHAP",
+        ],
+        index=0,
+    )
+    st.sidebar.caption(
+        "Review 02 focus: tools/algorithms + design diagrams (workflow, architecture, DFD, UML). "
+        "Word report: docs/reports/"
+    )
+
+    if page.startswith("Review 02"):
+        render_review2()
+    else:
+        render_live_demo()
 
 
 if __name__ == "__main__":

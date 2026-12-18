@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Review 02 — Analysis &amp; Design | Capstone</title>
+  <meta name="description" content="Capstone Review 02: Analysis & Design — tools, algorithms, architecture, DFD, UML." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="pill">Capstone · Review 02 · Analysis &amp; Design</p>
+      <h1>An Explainable AI Framework for Early Breast Cancer Detection and Classification</h1>
+      <p class="lede">
+        Tools / Technology / Algorithms · Design Strategy (Workflow · System Design · DFD · UML).
+        This site presents the Analysis &amp; Design checkpoint only.
+      </p>
+      <p class="meta">Planned data sources: WDBC · WBCD · BUSI — each with its own schema; no fake-merged feature matrix.</p>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Report sections">
+    <button class="tab active" data-tab="abstract" role="tab" aria-selected="true">1 Abstract</button>
+    <button class="tab" data-tab="intro" role="tab">2 Intro</button>
+    <button class="tab" data-tab="lit" role="tab">3 Literature</button>
+    <button class="tab" data-tab="problem" role="tab">4 Problem</button>
+    <button class="tab" data-tab="existing" role="tab">5 Existing</button>
+    <button class="tab" data-tab="proposed" role="tab">6 Proposed</button>
+    <button class="tab" data-tab="design" role="tab">7 Architecture / DFD / UML</button>
+    <button class="tab" data-tab="tools" role="tab">8 Tools &amp; Algorithms</button>
+  </nav>
+
+  <main>
+    <section id="abstract" class="panel active" role="tabpanel">
+      <h2>Abstract</h2>
+      <p>
+        This project proposes an <strong>Explainable AI framework</strong> for early breast cancer detection and
+        classification using ML and DL. Review 02 documents the problem analysis, literature, requirements,
+        system architecture, DFDs, UML and the identified tools / algorithms. Image CNN and multimodal fusion
+        are <strong>designed</strong> for later implementation phases.
+      </p>
+      <p class="note">Academic prototype — not a clinical device.</p>
+    </section>
+
+    <section id="intro" class="panel" role="tabpanel" hidden>
+      <h2>Introduction</h2>
+      <p>
+        Breast cancer classification benefits from computational support, but black-box models reduce trust.
+        The title is justified as a <strong>framework</strong> (data → models → XAI → UI), not a single opaque score.
+      </p>
+      <h3>Available systems / need</h3>
+      <ul>
+        <li>Tabular Wisconsin ML systems exist but often stop at accuracy.</li>
+        <li>Image CNNs exist but are usually separate from clinical tabular pipelines.</li>
+        <li>Need: one explainable Benign/Malignant framework that can grow to images.</li>
+      </ul>
+    </section>
+
+    <section id="lit" class="panel" role="tabpanel" hidden>
+      <h2>Literature Review</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Author</th><th>Dataset</th><th>Method</th><th>Result</th><th>Gap</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Khater et al. 2023</td><td>WBC+WDBC</td><td>ML+ANN+SHAP</td><td>~98.6% ANN</td><td>Tabular only</td></tr>
+            <tr><td>Shaon et al. 2024</td><td>Tabular amalgam</td><td>LASSO/SHAP+meta</td><td>~99.82%</td><td>No CNN</td></tr>
+            <tr><td>Alom et al. 2025</td><td>BreakHis+BUSI</td><td>DenseNet+Grad-CAM</td><td>~94% / ~90%</td><td>No tabular fusion</td></tr>
+            <tr><td>Zou &amp; Miao 2025</td><td>Ultrasound</td><td>Hybrid CNN+Grad-CAM++</td><td>~97%</td><td>Image only</td></tr>
+            <tr><td>Ridha et al. 2025</td><td>Thermal DMR</td><td>U-Net+EfficientNet+LIME</td><td>~91.7% val</td><td>Different modality</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">Synthesis: strong accuracy exists; interpretability and multimodal unification remain gaps.</p>
+    </section>
+
+    <section id="problem" class="panel" role="tabpanel" hidden>
+      <h2>Problem Identification &amp; Objectives</h2>
+      <p><strong>Problem:</strong> Early Benign/Malignant classification with interpretable AI across heterogeneous datasets.</p>
+      <h3>Objectives</h3>
+      <ol>
+        <li>Review ML/DL/XAI literature and identify gaps</li>
+        <li>Analyse requirements for an explainable classifier</li>
+        <li>Design a Benign/Malignant framework (tabular first, images later)</li>
+        <li>Identify algorithms, XAI methods and tools</li>
+        <li>Produce workflow, architecture, DFD and UML artefacts</li>
+        <li>Specify CNN + fusion path for later phases</li>
+      </ol>
+    </section>
+
+    <section id="existing" class="panel" role="tabpanel" hidden>
+      <h2>Existing System &amp; Drawbacks</h2>
+      <p>
+        Existing systems: Wisconsin tabular ML; image CNNs with Grad-CAM; XAI surveys.
+        Often modality-siloed, accuracy-centric, weak UI packaging.
+      </p>
+      <ul>
+        <li>Black-box predictions</li>
+        <li>Tabular vs image pipelines rarely unified</li>
+        <li>Invalid dataset merging risk</li>
+        <li>Explanations not always user-facing</li>
+      </ul>
+    </section>
+
+    <section id="proposed" class="panel" role="tabpanel" hidden>
+      <h2>Proposed System</h2>
+      <p>
+        Explainable multimodal framework: registry → modality branches → (future fusion) →
+        Benign/Malignant + XAI + UI. Tabular branch designed first; image/fusion designed next.
+      </p>
+      <figure>
+        <img src="figures/fig_workflow.png" alt="System workflow" />
+        <figcaption>Figure: System workflow</figcaption>
+      </figure>
+    </section>
+
+    <section id="design" class="panel" role="tabpanel" hidden>
+      <h2>Design Strategy — Architecture / DFD / UML</h2>
+      <p class="caption">These diagrams are the Review 02 design deliverables (also in the Word report).</p>
+      <div class="grid-2">
+        <figure>
+          <img src="figures/fig_architecture.png" alt="System architecture" />
+          <figcaption>System architecture</figcaption>
+        </figure>
+        <figure>
+          <img src="figures/fig_dfd_level0.png" alt="DFD Level 0" />
+          <figcaption>DFD Level 0 — context</figcaption>
+        </figure>
+        <figure>
+          <img src="figures/fig_dfd_level1.png" alt="DFD Level 1" />
+          <figcaption>DFD Level 1 — major processes</figcaption>
+        </figure>
+        <figure>
+          <img src="figures/fig_uml_usecase.png" alt="UML use case" />
+          <figcaption>UML use case</figcaption>
+        </figure>
+        <figure>
+          <img src="figures/fig_uml_class.png" alt="UML class" />
+          <figcaption>UML class (logical)</figcaption>
+        </figure>
+        <figure>
+          <img src="figures/fig_uml_sequence.png" alt="UML sequence" />
+          <figcaption>UML sequence — predict &amp; explain</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="tools" class="panel" role="tabpanel" hidden>
+      <h2>Tools / Technology / Algorithms</h2>
+      <p>
+        Bar chart = relative emphasis of each technology in the <strong>design</strong>.
+        Teal bars are the primary stack; orange bars are planned extensions.
+      </p>
+      <figure>
+        <img src="figures/fig_tech_stack_bars.png" alt="Technology stack selection" />
+        <figcaption>Technology stack selection</figcaption>
+      </figure>
+
+      <h3>Selected stack</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Category</th><th>Choice</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Language</td><td>Python 3.10+</td><td>ML ecosystem + rapid UI</td></tr>
+            <tr><td>ML framework</td><td>scikit-learn</td><td>Models, metrics, scaling</td></tr>
+            <tr><td>Boosting</td><td>XGBoost / LightGBM / CatBoost</td><td>Strong tabular learners</td></tr>
+            <tr><td>Tabular DL</td><td>MLP (64→32, ReLU)</td><td>Neural comparator</td></tr>
+            <tr><td>XAI</td><td>SHAP (+ LIME)</td><td>Explain predictions</td></tr>
+            <tr><td>UI</td><td>Streamlit</td><td>Demonstration interface</td></tr>
+            <tr><td>Data layer</td><td>pandas + YAML registry</td><td>Schema isolation</td></tr>
+            <tr><td>Image DL (later)</td><td>CNN / ResNet / EfficientNet</td><td>BUSI branch</td></tr>
+            <tr><td>Image XAI (later)</td><td>Grad-CAM</td><td>Region explanations</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Algorithms identified</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Algorithm</th><th>Role</th></tr></thead>
+          <tbody>
+            <tr><td>Logistic Regression</td><td>Linear baseline</td></tr>
+            <tr><td>Decision Tree</td><td>Interpretable baseline</td></tr>
+            <tr><td>Random Forest</td><td>Primary tabular candidate</td></tr>
+            <tr><td>SVM</td><td>Kernel comparator</td></tr>
+            <tr><td>KNN</td><td>Instance-based comparator</td></tr>
+            <tr><td>XGBoost / LightGBM / CatBoost</td><td>Boosting family</td></tr>
+            <tr><td>MLP</td><td>Tabular deep learning</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>GITAM School of Technology · Capstone Review 02 (Analysis &amp; Design)</p>
+    <p>
+      Repo:
+      <a href="https://github.com/Pritz395/capstone" rel="noopener">github.com/Pritz395/capstone</a>
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
