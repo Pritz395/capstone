@@ -26,7 +26,7 @@ DESIGN = ROOT / "artifacts" / "design"
 OUT_REPO = ROOT / "docs" / "reports" / "Capstone_Review02_Analysis_and_Design.pptx"
 OUT_DL = Path.home() / "Downloads" / "Capstone_Review02_Analysis_and_Design.pptx"
 
-DATE = "December 18, 2026"
+DATE = "December 19, 2026"
 TEAL = RGBColor(0x00, 0x72, 0x66)
 INK = RGBColor(0x1A, 0x1A, 0x1A)
 GREY = RGBColor(0xCC, 0xE3, 0xE0)
