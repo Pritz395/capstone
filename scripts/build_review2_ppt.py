@@ -26,7 +26,7 @@ DESIGN = ROOT / "artifacts" / "design"
 OUT_REPO = ROOT / "docs" / "reports" / "Capstone_Review02_Analysis_and_Design.pptx"
 OUT_DL = Path.home() / "Downloads" / "Capstone_Review02_Analysis_and_Design.pptx"
 
-DATE = "October 28, 2026"
+DATE = "December 18, 2026"
 TEAL = RGBColor(0x00, 0x72, 0x66)
 INK = RGBColor(0x1A, 0x1A, 0x1A)
 GREY = RGBColor(0xCC, 0xE3, 0xE0)
@@ -336,7 +336,7 @@ def figure_slide(prs, footer, title, fig, caption, notes):
     with Image.open(path) as im:
         ratio = im.size[0] / im.size[1]
     if ratio > 2.0:
-        px, w, h = _picture(s, path, 0.4, 1.1, 15.2, 4.9)
+        px, w, h = _picture(s, path, 0.4, 1.1, 15.2, 4.3)
         _caption(s, 0.4, 1.1 + h + 0.08, 15.2, "Figure", caption)
         _textbox(s, 0.5, 1.1 + h + 0.6, 15.0, 8.4 - (1.1 + h + 0.6), notes, size=9)
     else:
@@ -385,72 +385,72 @@ def build():
 
     # ---- new content
     intro = text_slide(prs, footer, "Introduction", [
-        "Breast cancer is a major healthcare problem where **early and accurate detection** improves patient outcomes.",
-        "Machine Learning and Deep Learning can classify tumours as **Benign or Malignant**, but high-accuracy models "
-        "often behave as **black boxes**, which limits clinical trust.",
-        "This project designs an **Explainable AI framework** that combines multiple ML/DL models with "
-        "**SHAP-based explanations** (and Grad-CAM for images in later phases).",
+        "Breast cancer is one of the most common cancers, and **catching it early** makes treatment far more successful.",
+        "Machine learning models can label a tumour as **Benign (not cancer) or Malignant (cancer)** with high accuracy, "
+        "but most of them only give an answer, not a reason. Doctors find it hard to trust a result they cannot check.",
+        "Our project builds a system that **classifies the tumour and also shows why**: it compares several models "
+        "and uses **SHAP** to show which measurements pushed the result towards benign or malignant.",
         "",
-        "## Focus of Review 02 — Analysis & Design",
-        "- Requirements analysis: functional and non-functional requirements",
-        "- **Identification of tools, technologies and algorithms**",
-        "- **Design strategy:** system architecture, workflow, DFD (Level 0 & 1) and UML diagrams",
-        "- Implementation and experimental results are planned for the next review",
+        "## What this review covers (Analysis & Design)",
+        "- What the system must do: functional and non-functional requirements",
+        "- **Which tools, technologies and algorithms we chose, and why**",
+        "- **How it is put together:** architecture, workflow, DFD (Level 0 & 1) and UML diagrams",
+        "- Status: the tabular part (cell measurements) is **already built and running**; the image part is still at the design stage",
     ])
 
     gaps = text_slide(prs, footer, "From Research Gaps to Design Decisions", [
-        "## Gap 1 — Fragmented modalities and datasets",
-        "- Each reviewed study uses a single dataset / modality (tabular, ultrasound, histopathology or thermal).",
-        "- **Design response:** modality-aware architecture with a tabular branch now and an image branch "
-        "+ fusion head (with missing-modality masks) designed for later phases.",
-        "## Gap 2 — Shallow or single-method explainability",
-        "- XAI is applied inconsistently and often only as a global feature ranking.",
-        "- **Design response:** local + global **SHAP** explanations for every tabular prediction; "
-        "**Grad-CAM** planned for image regions; explanation is part of the output contract.",
-        "## Gap 3 — No integrated, usable prototype",
-        "- Most papers stop at metrics and heatmaps; none provide an end-to-end workflow or interface.",
-        "- **Design response:** one workflow from data → models → explanation → **web interface**, "
-        "specified with DFD and UML before implementation.",
+        "## Gap 1: Each study uses only one kind of data",
+        "- Papers use only one source: measurements, ultrasound, histopathology slides or thermal images.",
+        "- **Our response:** two separate branches. The measurement (tabular) branch is built; the ultrasound "
+        "image branch and a step that combines both are designed for the next phase.",
+        "## Gap 2: Explanations are shallow or missing",
+        "- Many papers show only one overall feature ranking, or no explanation at all.",
+        "- **Our response:** every single prediction comes with its own **SHAP** explanation, plus an overall "
+        "ranking. **Grad-CAM** (which shows the important part of an image) is planned for the image branch.",
+        "## Gap 3: No working tool, only numbers in a paper",
+        "- Most papers stop at accuracy tables and heatmaps; nobody can actually try the model.",
+        "- **Our response:** one complete flow from data to model to explanation to a **live web app** "
+        "that anyone can open and test.",
     ], size=9.5)
 
     problem = text_slide(prs, footer, "Problem Statement", [
-        "Highly accurate breast-cancer classifiers exist, but they are hard to interpret, are built for a single "
-        "data modality, and are rarely delivered as usable systems.",
+        "Accurate breast cancer classifiers exist, but they do not explain their answers, they work with only "
+        "one type of data, and they are rarely turned into a tool that people can actually use.",
         "",
-        "Therefore, this project designs an **Explainable AI framework** that:",
-        "- Classifies tumours as **Benign or Malignant** from clinical / tabular features (images in later phases).",
-        "- Compares multiple **ML and DL algorithms** under one evaluation protocol.",
-        "- Explains each prediction using **SHAP** (Grad-CAM for images later).",
-        "- Keeps heterogeneous public datasets **schema-separated** (no fake merging of feature tables).",
-        "- Presents predictions and explanations through a **web interface**.",
+        "So this project builds an **explainable classification system** that:",
+        "- Labels a tumour as **Benign or Malignant** from 30 cell measurements (ultrasound images in the next phase).",
+        "- Trains **9 different models** on the same data and compares them fairly.",
+        "- Explains each prediction with **SHAP** (Grad-CAM for images later).",
+        "- Keeps each public dataset **separate**: different datasets have different columns, so we never force them into one table.",
+        "- Shows the prediction and its explanation in a **web app**.",
         "",
         "## Scope of this review",
-        "Analysis & Design only: requirements, tools/technologies/algorithms, architecture, workflow, DFD and UML.",
+        "Analysis & Design: requirements, tools, algorithms, architecture, workflow, DFD and UML.",
     ])
 
     objectives = text_slide(prs, footer, "Research Objectives (Analysis & Design)", [
-        "## Objective 1 — Analyse and specify requirements",
-        "Define functional and non-functional requirements for an explainable Benign/Malignant classification "
-        "framework covering tabular data now and medical images later.",
-        "## Objective 2 — Identify tools, technologies and algorithms",
-        "Select the programming language, libraries, **ML/DL algorithms** and **XAI methods** (SHAP, LIME, "
-        "Grad-CAM) that will implement the framework, with justification for each choice.",
-        "## Objective 3 — Produce the design strategy",
-        "Deliver the **system architecture**, **workflow**, **DFD Level 0 & 1** and **UML** (use case, class, "
-        "sequence) diagrams that guide the implementation phase.",
+        "## Objective 1: Work out the requirements",
+        "List what the system must do and how well it must do it, for measurement data now and ultrasound "
+        "images later.",
+        "## Objective 2: Choose the tools, technologies and algorithms",
+        "Pick the language, libraries, **machine learning models** and **explanation methods** (SHAP, LIME, "
+        "Grad-CAM), with a clear reason for each choice.",
+        "## Objective 3: Design the system",
+        "Draw the **architecture**, **workflow**, **DFD Level 0 & 1** and **UML** (use case, class, sequence) "
+        "diagrams. The tabular part of this design has **already been built** to match these diagrams.",
     ])
 
-    fr = table_slide(prs, footer, "Functional Requirements", "Functional requirements of the proposed system", [
-        ["ID", "Requirement", "Priority"],
-        ["FR-1", "Load and validate registered datasets (WDBC, WBCD, BUSI) with their schema and modality", "High"],
-        ["FR-2", "Pre-process tabular features: label mapping, scaling, stratified train/test split", "High"],
-        ["FR-3", "Train and evaluate the selected ML/DL models and produce a comparison table", "High"],
-        ["FR-4", "Save the selected model, scaler and feature list for inference", "High"],
-        ["FR-5", "Predict Benign/Malignant with probability for user-entered features", "High"],
-        ["FR-6", "Generate SHAP local (per prediction) and global (feature ranking) explanations", "High"],
-        ["FR-7", "Display prediction, explanation and model comparison in the web interface", "High"],
-        ["FR-8", "Image pre-processing and CNN encoder interface for the BUSI branch", "Later phase"],
-        ["FR-9", "Fuse tabular and image features with modality masks into one decision", "Later phase"],
+    fr = table_slide(prs, footer, "Functional Requirements", "Functional requirements and current status", [
+        ["ID", "The system must…", "Status"],
+        ["FR-1", "Load the three public datasets (WDBC, WBCD, BUSI) and check labels and columns", "Done"],
+        ["FR-2", "Prepare the measurements: B/M → 0/1, 80/20 split that keeps the class ratio, scaling", "Done"],
+        ["FR-3", "Train 9 models on the same training rows and compare them on the same test rows", "Done"],
+        ["FR-4", "Save the chosen model, the scaler and the feature list so the app can reuse them", "Done"],
+        ["FR-5", "Predict Benign / Malignant with a probability for measurements the user enters", "Done"],
+        ["FR-6", "Explain each prediction with SHAP, plus an overall feature ranking", "Done"],
+        ["FR-7", "Show prediction, explanation and model comparison in the web app", "Done"],
+        ["FR-8", "Prepare ultrasound images and classify them with a CNN (BUSI branch)", "Planned"],
+        ["FR-9", "Combine the measurement result and the image result into one decision", "Planned"],
     ], [0.09, 0.75, 0.16], size=8.5, row_h=0.6)
 
     nfr = _new_slide(prs, footer)
@@ -458,177 +458,184 @@ def build():
     _caption(nfr, 0.35, 1.05, 7.4, "Table", "Non-functional requirements", align=PP_ALIGN.LEFT)
     _table(nfr, 0.35, 1.55, 7.45, [
         ["ID", "Requirement"],
-        ["NFR-1", "Reproducibility: fixed seed, scripted pipeline"],
-        ["NFR-2", "Performance: result in < 2 s on a laptop CPU"],
-        ["NFR-3", "Transparency: explanation with every prediction"],
-        ["NFR-4", "Data integrity: no fabricated labels or merged schemas"],
-        ["NFR-5", "Usability: usable by non-technical reviewers"],
-        ["NFR-6", "Maintainability: modular packages, clear interfaces"],
-        ["NFR-7", "Ethics: academic prototype, not a clinical device"],
+        ["NFR-1", "Repeatable: fixed seed 42, same numbers every run"],
+        ["NFR-2", "Fast: result in under 2 s on a normal laptop"],
+        ["NFR-3", "Explained: every prediction shows its reasons"],
+        ["NFR-4", "Honest data: no made-up labels, no merged tables"],
+        ["NFR-5", "Easy to use: no coding needed to try it"],
+        ["NFR-6", "Maintainable: separate modules for each step"],
+        ["NFR-7", "Ethics: student prototype, not a medical device"],
     ], [0.2, 0.8], size=8, row_h=0.62)
     _caption(nfr, 8.15, 1.05, 7.45, "Table", "Hardware and software requirements", align=PP_ALIGN.LEFT)
     _table(nfr, 8.15, 1.55, 7.45, [
         ["Category", "Requirement"],
-        ["Processor", "Multi-core CPU; GPU optional (CNN phase)"],
+        ["Processor", "Any multi-core CPU; GPU only for CNN phase"],
         ["Memory", "8 GB RAM (16 GB for image training)"],
-        ["Storage", "5 GB for datasets, models, artifacts"],
+        ["Storage", "5 GB for datasets, models, outputs"],
         ["OS", "macOS / Linux / Windows 10+"],
-        ["Language", "Python 3.10+"],
+        ["Language", "Python 3.12"],
         ["Libraries", "scikit-learn, XGBoost, SHAP, pandas"],
-        ["Interface", "Streamlit web application"],
+        ["Interface", "Streamlit app, hosted on Streamlit Cloud"],
     ], [0.3, 0.7], size=8, row_h=0.62)
     _fix_footer_text(nfr)
 
     tools = table_slide(prs, footer, "Tools & Technologies Identified", "Selected software stack and justification", [
         ["Category", "Tool / Technology", "Why it is used"],
-        ["Programming language", "Python 3.10+", "Mature ML ecosystem, rapid prototyping"],
-        ["ML framework", "scikit-learn", "Classical models, scaling, splits, metrics"],
-        ["Gradient boosting", "XGBoost, LightGBM, CatBoost", "Strong learners for tabular data"],
-        ["Explainability (XAI)", "SHAP, LIME", "Local and global feature attributions"],
-        ["Data handling", "pandas, NumPy, PyYAML", "Tables, arrays, dataset registry config"],
-        ["Visualisation", "Matplotlib, Seaborn", "EDA plots and design figures"],
-        ["Web interface", "Streamlit", "Interactive prediction + explanation UI"],
-        ["Image DL (later)", "PyTorch / TensorFlow, Pillow", "CNN encoder for BUSI ultrasound"],
-        ["Version control", "Git, GitHub", "Collaboration and reproducibility"],
+        ["Programming language", "Python 3.12", "Most ML libraries are in Python; quick to write"],
+        ["ML library", "scikit-learn", "6 of the 9 models, plus scaling, splitting and metrics"],
+        ["Gradient boosting", "XGBoost, LightGBM, CatBoost", "Usually the strongest models on table data"],
+        ["Explainability (XAI)", "SHAP, LIME", "Show which measurements drove each prediction"],
+        ["Data handling", "pandas, NumPy, PyYAML", "Tables, arrays, and the list of datasets"],
+        ["Charts", "Matplotlib, Seaborn", "Data plots, result charts and these diagrams"],
+        ["Web app + hosting", "Streamlit, Streamlit Cloud", "Live app with a public link, no setup needed"],
+        ["Image models (next)", "PyTorch, Pillow", "CNN for BUSI ultrasound images"],
+        ["Version control", "Git, GitHub", "Team work, history, and cloud deployment"],
     ], [0.24, 0.32, 0.44], size=8.5, row_h=0.6)
 
     stack = figure_slide(prs, footer, "Technology Stack Selection", "fig_tech_stack_bars.png",
-                         "Relative emphasis of each technology in the design", [
-        "## How to read the chart",
-        "- Bar length = how central the tool is to the framework design.",
-        "- **Teal** = core stack for the tabular branch.",
-        "- **Orange** = planned extensions (image CNN, Grad-CAM).",
+                         "Technology stack, grouped by layer", [
+        "## How to read it",
+        "- Each row is one layer of the system, from Python at the bottom to the web app at the top.",
+        "- **Solid boxes** = in use now.",
+        "- **Dashed boxes** = planned for the image branch (PyTorch CNN, Grad-CAM).",
         "## Key choices",
         "- Python + scikit-learn as the base.",
-        "- Boosting libraries for strong tabular baselines.",
-        "- SHAP as the primary XAI method.",
-        "- Streamlit for the interface.",
+        "- Three boosting libraries for strong table-data models.",
+        "- SHAP as the main explanation method.",
+        "- Streamlit, so the demo runs as a live website.",
     ])
 
-    algos = table_slide(prs, footer, "Algorithms Identified", "ML / DL algorithms and XAI methods selected for the framework", [
-        ["Algorithm / Method", "Type", "Role in the framework"],
-        ["Logistic Regression", "Linear ML", "Baseline comparator"],
-        ["Decision Tree", "Tree-based ML", "Interpretable baseline"],
-        ["Random Forest", "Ensemble", "Primary tabular candidate (fast tree SHAP)"],
-        ["Support Vector Machine (RBF)", "Kernel ML", "Strong margin-based comparator"],
-        ["K-Nearest Neighbours", "Instance-based", "Comparator (best in Khater et al. on WBC)"],
-        ["XGBoost / LightGBM / CatBoost", "Gradient boosting", "High-capacity tabular learners"],
-        ["Multi-Layer Perceptron (64→32, ReLU)", "Tabular deep learning", "Neural-network comparator"],
-        ["CNN (ResNet / EfficientNet)", "Image deep learning", "BUSI ultrasound branch (later phase)"],
-        ["SHAP / LIME", "XAI", "Feature-level explanations of predictions"],
-        ["Grad-CAM", "XAI", "Image-region explanations (later phase)"],
+    algos = table_slide(prs, footer, "Algorithms Identified", "Models and explanation methods used in the system", [
+        ["Algorithm / Method", "Type", "Why it is in the project"],
+        ["Logistic Regression", "Linear model", "Simple baseline to beat"],
+        ["Decision Tree", "Tree model", "Easy-to-read baseline"],
+        ["Random Forest (300 trees)", "Ensemble of trees", "Deployed model: tied best, exact and fast SHAP"],
+        ["Support Vector Machine (RBF)", "Kernel model", "Tied best on WDBC (97.4%)"],
+        ["K-Nearest Neighbours", "Distance-based", "Best model in Khater et al. on WBC"],
+        ["XGBoost / LightGBM / CatBoost", "Gradient boosting", "Strong models for table data (XGBoost best on WBCD)"],
+        ["MLP neural network (64→32)", "Small neural network", "Neural-network comparison (4,097 weights)"],
+        ["CNN (ResNet / EfficientNet)", "Image deep learning", "BUSI ultrasound branch (planned)"],
+        ["SHAP / LIME", "Explanation (XAI)", "Which measurements drove the prediction"],
+        ["Grad-CAM", "Explanation (XAI)", "Which part of the image mattered (planned)"],
     ], [0.38, 0.24, 0.38], size=8.5, row_h=0.56)
 
-    evaluation = table_slide(prs, footer, "Evaluation Design", "How the identified algorithms will be compared", [
-        ["Item", "Design decision"],
-        ["Split protocol", "80/20 stratified train/test split, fixed random seed; scaler fitted on training data only"],
+    evaluation = table_slide(prs, footer, "Evaluation Design", "How the models are compared", [
+        ["Item", "What we do"],
+        ["Train / test split", "80% train, 20% test, same benign/malignant ratio in both, seed 42 (WDBC: 455 / 114 rows). "
+         "Scaler learns only from training rows"],
         ["Metrics", "Accuracy, Precision, Recall (sensitivity), Specificity, F1-score, ROC-AUC, confusion matrix"],
-        ["Clinical priority", "Recall is weighted heavily — a missed malignant case is costlier than a false alarm"],
-        ["Model selection", "Best accuracy, ties broken by recall and compatibility with tree-based SHAP"],
-        ["Explanation check", "Global SHAP ranking compared against features reported in the literature"],
-        ["Data rule", "Each dataset is trained within its own schema; no merged feature table"],
+        ["Most important metric", "Recall: missing a cancer is far worse than a false alarm"],
+        ["Model selection", "Highest test accuracy; on a tie, prefer a tree model, because SHAP is exact and fast for trees"],
+        ["Explanation check", "We check that the top SHAP features (cell size and shape) match what the literature reports. "
+         "This is a sanity check, not a clinical validation"],
+        ["Data rule", "Each dataset is trained on its own columns; datasets are never merged into one table"],
     ], [0.22, 0.78], size=8.5, row_h=0.72)
 
-    arch = figure_slide(prs, footer, "System Architecture", "fig_architecture.png", "Proposed system architecture", [
-        "## Layers",
-        "- **Data:** dataset registry (schema + modality per source)",
-        "- **Branches:** tabular models; image CNN (later)",
-        "- **Decision:** model selection; fusion head with modality masks (later)",
-        "- **Explanation:** SHAP; Grad-CAM (later)",
-        "- **Presentation:** web interface",
-        "## Output",
-        "Benign / Malignant + probability + explanation",
+    arch = figure_slide(prs, footer, "System Architecture", "fig_architecture.png", "System architecture (solid = built, dashed = planned)", [
+        "## Built",
+        "- **Tabular branch:** 9 models trained separately on WDBC and WBCD; Random Forest deployed",
+        "- **Output:** Benign / Malignant + probability (malignant if ≥ 50%)",
+        "- **SHAP:** reasons for each prediction",
+        "- **Data layer:** 3 datasets, 2,024 samples, kept separate",
+        "## Planned",
+        "- **Image branch:** CNN on BUSI ultrasound",
+        "- **Fusion:** combine both results when both inputs exist",
+        "- **Grad-CAM:** image explanations",
     ])
 
-    workflow = figure_slide(prs, footer, "System Workflow", "fig_workflow.png", "Proposed system workflow", [
-        "- **Data:** register datasets and validate schemas  →  **Pre-process:** clean, encode labels, scale, split.",
-        "- **Train & evaluate:** compare the identified algorithms on the same protocol  →  select the model.",
-        "- **Explain & deliver:** SHAP explanations for each prediction, shown together in the web interface.",
+    workflow = figure_slide(prs, footer, "System Workflow", "fig_workflow.png", "System workflow, as implemented", [
+        "- **Load and split:** 569 WDBC rows, 30 measurements each; 455 for training, 114 kept hidden for testing.",
+        "- **Scale and train:** scaling learned from training rows only; all 9 models trained on the same 455 rows.",
+        "- **Evaluate and explain:** scores come from the 114 hidden rows (Random Forest 97.4%, 111 of 114 correct); "
+        "the app shows SHAP reasons.",
     ])
 
-    modules = table_slide(prs, footer, "Module Design", "Modules of the proposed system", [
-        ["Module", "Responsibility", "Phase"],
-        ["Dataset registry", "Declare datasets, schema_id, modality and file paths", "Design → Review 03"],
-        ["Data validation / provenance", "Check labels, duplicates and one schema per dataset", "Design → Review 03"],
-        ["Tabular pre-processing", "Label mapping, scaling, stratified split", "Design → Review 03"],
-        ["Model zoo & evaluator", "Train identified algorithms; compute metrics; select model", "Design → Review 03"],
-        ["Explainer", "SHAP local / global explanations (LIME optional)", "Design → Review 03"],
-        ["Web interface", "Input features; show prediction and explanation", "Design → Review 03"],
-        ["Image encoder", "Resize / normalise images; CNN feature extractor", "Later phase"],
-        ["Fusion head", "Combine tabular and image features with modality masks", "Later phase"],
+    modules = table_slide(prs, footer, "Module Design", "Modules of the system and their status", [
+        ["Module", "What it does", "Status"],
+        ["Dataset registry", "Lists each dataset: name, columns, data type, file path", "Built"],
+        ["Data validation", "Checks labels, duplicates, and one column set per dataset", "Built"],
+        ["Tabular preparation", "B/M → 0/1, 80/20 split, scaling", "Built"],
+        ["Model training & evaluation", "Trains the 9 models, computes metrics, picks the best", "Built"],
+        ["Explainer", "SHAP per prediction and overall (LIME in offline script)", "Built"],
+        ["Web app", "Enter measurements; see prediction and reasons", "Built (live)"],
+        ["Image encoder", "Resize / normalise ultrasound images; CNN", "Skeleton only"],
+        ["Fusion", "Combine the measurement and image results", "Planned"],
     ], [0.27, 0.53, 0.20], size=8.5, row_h=0.64)
 
     dfd0 = figure_slide(prs, footer, "DFD — Level 0 (Context Diagram)", "fig_dfd_level0.png",
                         "DFD Level 0 — context diagram", [
         "## External entities",
-        "- **Clinician / reviewer:** sends features, gets prediction + explanation",
-        "- **Public datasets:** WDBC, WBCD, BUSI",
-        "- **Web UI:** shows the result",
-        "- **Artifacts:** saved models and reports",
+        "- **User (clinician / reviewer):** sends 30 measurements; gets the prediction and SHAP reasons",
+        "- **Public datasets:** WDBC, WBCD, BUSI supply labelled samples",
+        "- **Developer:** trains or retrains the models; gets metrics and saved models",
         "## Process 0",
-        "The whole framework as a single process.",
+        "The whole system shown as one bubble, so only what goes in and what comes out is visible.",
     ])
 
     dfd1 = figure_slide(prs, footer, "DFD — Level 1 (Major Processes)", "fig_dfd_level1.png",
                         "DFD Level 1 — major processes", [
         "## Processes",
-        "- 1.0 Ingest & validate data",
-        "- 2.0 Pre-process tabular / image",
-        "- 3.0 Train & compare models",
-        "- 4.0 Explain (SHAP)",
-        "- 5.0 Present via UI",
+        "- 1.0 Load & validate data",
+        "- 2.0 Split 80/20 & scale",
+        "- 3.0 Train 9 models & evaluate",
+        "- 4.0 Predict (Random Forest)",
+        "- 5.0 Explain (SHAP)",
         "## Data stores",
         "- D1 Dataset registry",
-        "- D2 Processed data",
-        "- D3 Model store",
+        "- D2 Train / test split (455 / 114)",
+        "- D3 Saved model + scaler",
+        "## In short",
+        "Top row runs once, offline. Bottom row runs every time a user asks for a prediction.",
     ])
 
     usecase = figure_slide(prs, footer, "UML — Use Case Diagram", "fig_uml_usecase.png", "UML use case diagram", [
         "## Actors",
-        "- **User / reviewer**",
-        "- **Developer / admin**",
-        "## Main use cases",
-        "- Enter features and get prediction",
-        "- View SHAP explanation",
-        "- Compare models",
-        "- Register datasets, train and evaluate models",
+        "- **User / reviewer:** uses the web app",
+        "- **Developer:** builds and deploys it",
+        "## User use cases",
+        "- Enter or load measurements",
+        "- Get Benign / Malignant prediction (always **includes** the SHAP reasons)",
+        "- Compare models; read design pages",
+        "## Developer use cases",
+        "- Fetch datasets, train and evaluate, deploy",
     ])
 
-    cls = figure_slide(prs, footer, "UML — Class Diagram", "fig_uml_class.png", "UML class diagram (logical design)", [
+    cls = figure_slide(prs, footer, "UML — Class Diagram", "fig_uml_class.png", "UML class diagram (names match the code)", [
         "## Core classes",
-        "- **DatasetRegistry:** schema, modality, paths",
-        "- **DataValidator:** labels, duplicates",
-        "- **TabularTrainer:** training + metrics",
-        "- **Explainer:** SHAP local / global",
-        "- **StreamlitApp:** prediction view",
-        "- **ImageEncoder, FusionHead:** later phase",
-        "## Design principle",
-        "Modular, so image and fusion parts plug in later.",
+        "- **DatasetRegistry:** lists the datasets",
+        "- **LoadedDataset:** features + labels",
+        "- **TabularSplit:** train/test rows + scaler",
+        "- **TabularTrainer:** trains the 9 models",
+        "- **StreamlitApp:** the web app",
+        "- **Explainer:** SHAP TreeExplainer",
+        "- **ImageEncoder, FusionHead:** planned",
+        "## Design idea",
+        "Separate parts, so the image branch plugs in later.",
     ])
 
     seq = figure_slide(prs, footer, "UML — Sequence Diagram", "fig_uml_sequence.png",
                        "UML sequence diagram — predict and explain", [
-        "## Predict & explain flow",
-        "- User submits features in the UI.",
-        "- UI sends them to the pre-processor (scaling).",
-        "- Model returns class + probability.",
-        "- Explainer computes SHAP values.",
-        "- UI shows prediction with top contributing features.",
+        "## What happens on one click",
+        "- User enters (or loads) 30 measurements.",
+        "- The app scales them with the saved scaler.",
+        "- Random Forest returns P(malignant), e.g. 0.95 (286 of 300 trees vote malignant).",
+        "- SHAP returns how much each measurement pushed the result.",
+        "- The app shows **Malignant if P ≥ 0.5**, the probability and the top 8 reasons.",
     ])
 
     conclusion = text_slide(prs, footer, "Conclusion", [
-        "## Work completed in Review 02 (Analysis & Design)",
-        "- Problem analysed and research gaps translated into **design decisions**.",
-        "- **Functional and non-functional requirements** specified, with hardware/software requirements.",
-        "- **Tools and technologies identified:** Python, scikit-learn, XGBoost/LightGBM/CatBoost, SHAP, Streamlit "
-        "(PyTorch/TensorFlow and Grad-CAM for the image phase).",
-        "- **Algorithms identified:** LR, DT, RF, SVM, KNN, boosting family, MLP; CNN for images; SHAP / LIME / Grad-CAM for XAI.",
-        "- **Design strategy completed:** system architecture, workflow, module design, DFD Level 0 & 1, "
-        "UML use case, class and sequence diagrams.",
-        "",
-        "## Next phase (Review 03 — Implementation)",
-        "Implement the tabular pipeline and SHAP explanations, build the web interface, and start the BUSI image branch.",
-    ])
+        "## Analysis & Design: done",
+        "- Research gaps turned into clear **design decisions**.",
+        "- **Requirements** written, with hardware and software needs.",
+        "- **Tools chosen:** Python 3.12, scikit-learn, XGBoost / LightGBM / CatBoost, SHAP, Streamlit.",
+        "- **Algorithms chosen:** LR, DT, RF, SVM, KNN, 3 boosting models, MLP; CNN for images; SHAP / LIME / Grad-CAM.",
+        "- **Design drawn:** architecture, workflow, modules, DFD Level 0 & 1, UML use case, class and sequence.",
+        "## Already built from this design",
+        "- Tabular pipeline: 9 models on WDBC; Random Forest gets **97.4% (111 of 114 test cases correct)** and misses 3 cancers.",
+        "- SHAP reasons for every prediction, inside a **live Streamlit web app**.",
+        "## Next phase",
+        "BUSI ultrasound CNN, Grad-CAM, combining both branches, and stronger testing (5-fold cross-validation, tuning).",
+    ], size=9.5)
 
     refs = text_slide(prs, footer, "References", [
         "[1] T. Khater et al., “An Explainable Artificial Intelligence Model for the Classification of Breast Cancer,” IEEE Access, 2023.",

@@ -179,7 +179,7 @@ def render_review2() -> None:
         st.subheader("Tools / Technology / Algorithms (5 marks focus)")
         st.write(
             "Bar chart = relative emphasis of each technology in the **design**. "
-            "Teal bars are the primary stack; orange bars are planned extensions."
+            "Solid boxes are in use now; dashed boxes are planned for the image branch."
         )
         _img("fig_tech_stack_bars.png", "Technology stack selection")
 
